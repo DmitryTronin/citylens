@@ -68,6 +68,20 @@
             padding: 16px;
             box-shadow: 0 8px 16px rgba(0,0,0,0.1);
         }
+
+        .featured-image-container {
+            margin-bottom: 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .featured-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
         
         .weather-info {
             font-size: 16px;
@@ -134,6 +148,9 @@
         <div class="weather-card">
             <div class="weather-icon-container">
                 <canvas id="weather-icon" width="96" height="96"></canvas>
+            </div>
+            <div class="featured-image-container">
+                <img src="images/cat.png" alt="Featured cat" class="featured-image">
             </div>
             <div class="weather-info">
                 <?php include 'src/weather.php'; ?>
