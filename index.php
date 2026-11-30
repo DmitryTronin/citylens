@@ -33,6 +33,15 @@
             margin-bottom: 30px;
         }
         
+        .header-banner {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
         h1 {
             color: #1e293b;
             font-size: 2.5rem;
@@ -112,6 +121,10 @@
                 padding-top: 20px;
             }
             
+            .app-header {
+                margin: 0 10px 30px;
+            }
+            
             h1 {
                 font-size: 2rem;
             }
@@ -126,10 +139,11 @@
 </head>
 <body>
     <div class="container">
-        <div class="app-header">
+        <header class="app-header">
+            <img src="images/gorin.jpeg" alt="CityLens Weather Header" class="header-banner">
             <h1>CityLens Weather</h1>
             <p class="subtitle">Real-time weather information</p>
-        </div>
+        </header>
         
         <div class="weather-card">
             <div class="weather-icon-container">
