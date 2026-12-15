@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="blue">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,41 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         
+        :root {
+            --theme-accent: #1e40af;
+            --theme-light: #eff6ff;
+            --theme-tint: #dbeafe;
+        }
+
+        :root[data-theme="green"] {
+            --theme-accent: #166534;
+            --theme-light: #f0fdf4;
+            --theme-tint: #dcfce7;
+        }
+
+        :root[data-theme="red"] {
+            --theme-accent: #991b1b;
+            --theme-light: #fef2f2;
+            --theme-tint: #fee2e2;
+        }
+
+        .theme-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: var(--theme-accent);
+        }
+
+        .theme-control select {
+            font: inherit;
+            color: inherit;
+            background: var(--theme-light);
+            border: 1px solid var(--theme-accent);
+            border-radius: 8px;
+            padding: 6px 10px;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -16,7 +51,7 @@
         
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            background: linear-gradient(135deg, var(--theme-light), var(--theme-tint));
             min-height: 100vh;
             padding: 20px;
             color: #2d3748;
@@ -34,7 +69,7 @@
         }
         
         h1 {
-            color: #1e293b;
+            color: var(--theme-accent);
             font-size: 2.5rem;
             font-weight: 600;
             margin-bottom: 8px;
@@ -64,7 +99,7 @@
         
         canvas#weather-icon {
             border-radius: 16px;
-            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            background: linear-gradient(135deg, var(--theme-light), var(--theme-tint));
             padding: 16px;
             box-shadow: 0 8px 16px rgba(0,0,0,0.1);
         }
@@ -122,6 +157,16 @@
             }
         }
     </style>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('citylens-theme');
+            if (['green', 'blue', 'red'].includes(savedTheme)) {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch {
+            // Keep the default theme when browser storage is unavailable.
+        }
+    </script>
     <script src="skycons/skycons.js"></script>
 </head>
 <body>
@@ -129,6 +174,14 @@
         <div class="app-header">
             <h1>CityLens Weather</h1>
             <p class="subtitle">Real-time weather information</p>
+            <div class="theme-control">
+                <label for="theme-selector">Theme</label>
+                <select id="theme-selector">
+                    <option value="green">Green</option>
+                    <option value="blue" selected>Blue</option>
+                    <option value="red">Red</option>
+                </select>
+            </div>
         </div>
         
         <div class="weather-card">
@@ -145,6 +198,18 @@
         </div>
     </div>
     <script>
+        const themeSelector = document.getElementById('theme-selector');
+        themeSelector.value = document.documentElement.dataset.theme;
+        themeSelector.addEventListener('change', () => {
+            const theme = themeSelector.value;
+            document.documentElement.dataset.theme = theme;
+            try {
+                localStorage.setItem('citylens-theme', theme);
+            } catch {
+                // The theme still applies for this page visit.
+            }
+        });
+
         const skycons = new Skycons({
             monochrome: false,
             colors: {
