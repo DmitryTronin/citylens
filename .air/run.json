@@ -2,9 +2,21 @@
     "configurations": [
         {
             "type": "command",
-            "name": "Start built-in PHP server",
-            "program": "php",
-            "args": ["-S", "localhost:8001"]
+            "name": "CityLens web (sample data)",
+            "program": "./gradlew",
+            "args": ["run", "--args=serve --mock"]
+        },
+        {
+            "type": "command",
+            "name": "CityLens web (live)",
+            "program": "./gradlew",
+            "args": ["run"]
+        },
+        {
+            "type": "command",
+            "name": "CityLens CLI (sample data)",
+            "program": "./gradlew",
+            "args": ["-q", "run", "--args=cli --mock"]
         }
     ]
 }
