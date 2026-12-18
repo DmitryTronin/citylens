@@ -1,5 +1,7 @@
+/citylens
+/citylens.exe
+/logs/
 config.php
-
 data/city.list.json
 
 vendor/

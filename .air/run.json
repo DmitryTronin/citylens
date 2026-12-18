@@ -2,9 +2,15 @@
     "configurations": [
         {
             "type": "command",
-            "name": "Start built-in PHP server",
-            "program": "php",
-            "args": ["-S", "localhost:8001"]
+            "name": "Start CityLens with sample data",
+            "program": "go",
+            "args": ["run", ".", "serve", "-mock"]
+        },
+        {
+            "type": "command",
+            "name": "Start CityLens with live weather",
+            "program": "go",
+            "args": ["run", ".", "serve"]
         }
     ]
 }

@@ -78,6 +78,7 @@
             margin: 12px 0;
             display: flex;
             justify-content: space-between;
+            gap: 12px;
             align-items: center;
             padding: 8px 0;
             border-bottom: 1px solid rgba(0,0,0,0.05);
@@ -96,6 +97,7 @@
         }
         
         .weather-value {
+            text-align: right;
             font-weight: 600;
             color: #2d3748;
         }
@@ -128,22 +130,31 @@
     <div class="container">
         <div class="app-header">
             <h1>CityLens Weather</h1>
-            <p class="subtitle">Real-time weather information</p>
+            <p class="subtitle">{{if and . .Sample}}Sample weather data{{else}}Real-time weather information{{end}}</p>
         </div>
         
         <div class="weather-card">
+            {{if .}}
             <div class="weather-icon-container">
                 <canvas id="weather-icon" width="96" height="96"></canvas>
             </div>
             <div class="weather-info">
-                <?php include 'src/weather.php'; ?>
+                <p><span class="weather-label">Location</span> <span class="weather-value">{{.City}}, {{.Country}}</span></p>
+                <p><span class="weather-label">Condition</span> <span class="weather-value">{{capitalize .Description}}</span></p>
+                <p><span class="weather-label">Temperature</span> <span class="weather-value">{{.Temp}}°C (feels like {{.FeelsLike}}°C)</span></p>
+                <p><span class="weather-label">Humidity</span> <span class="weather-value">{{.Humidity}}%</span></p>
+                <p><span class="weather-label">Wind</span> <span class="weather-value">{{.WindSpeed}} m/s - {{capitalize .WindCondition}}</span></p>
             </div>
+            {{else}}
+            <p role="alert">No weather data available. Please try again later.</p>
+            {{end}}
         </div>
         
         <div class="footer">
             Powered by OpenWeatherMap
         </div>
     </div>
+    {{if .}}
     <script>
         const skycons = new Skycons({
             monochrome: false,
@@ -153,8 +164,8 @@
                 moon: "#e5e7eb",       // Modern gray for the moon
                 fog: "#9ca3af",        // Modern gray for fog
                 fogbank: "#d1d5db",    // Light gray for fogbank
-                light_cloud: "#f3f4f6", // Very light gray for light clouds
-                cloud: "#d1d5db",      // Light gray for clouds
+                light_cloud: "#718096",
+                cloud: "#64748b",
                 dark_cloud: "#6b7280", // Dark gray for dark clouds
                 thunder: "#7c3aed",    // Modern purple for thunder
                 snow: "#f3f4f6",       // Very light gray for snow
@@ -165,9 +176,10 @@
                 rain: "#3b82f6"        // Modern blue for rain
             }
         });
-        const weatherCondition = "<?php echo $weatherIcon; ?>"; // PHP variable for icon
+        const weatherCondition = {{.Icon}};
         skycons.add("weather-icon", Skycons[weatherCondition]);
         skycons.play();
     </script>
+    {{end}}
 </body>
 </html>
