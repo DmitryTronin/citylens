@@ -1,7 +1,5 @@
 <?php
 
-require_once 'vendor/autoload.php';
-
 $date = new DateTime('now', new DateTimeZone('Europe/Amsterdam'));
 echo "Time in Amsterdam: " . $date->format('Y-m-d H:i:s');
 
